@@ -30,7 +30,7 @@ It can spray as soon as it's plugged in if the humidity is already below 63%.
 | Solderable proto board | TBD | 1 | | | Everything connects here |
 | Temperature and humidity sensor | DHT22 | 1 | | | |
 | OLED screen | SSD1306, 128×32, I2C (address `0x3C`) | 1 | | | |
-| Relay | TBD | 1 | | | Switches the pump. The code turns the pump on by setting the pin high |
+| Relay module | Teyleten Robot 1-channel 3V/3.3V relay, high-level trigger, optocoupler (relay marked SRD-03VDC-SL-C) | 1 | Amazon (pack of 5) | | Switches the pump |
 | Pump | TBD | 1 | | | Small, submersible, 5V |
 | Mist nozzle | TBD | TBD | | | |
 | Pipe or tubing | TBD | TBD | | | Pump to nozzle |
@@ -54,9 +54,26 @@ These signal connections come from the code:
 | GP27 | 32 | Screen SCL (clock) |
 | GP26 | 31 | Screen SDA (data) |
 | GP22 | 29 | DHT22 data |
-| GP20 | 26 | Relay input |
+| GP20 | 26 | Relay `IN` |
 
-**Not checked yet:** the power, ground, and pump connections (dashed in the diagram) are assumed. Check them against the finished mister before wiring from this diagram.
+### Relay
+
+![Relay module with its terminals labeled](../photos/relay-module.png)
+
+| Relay terminal | Connects to |
+| --- | --- |
+| `VCC` | Pico 3V3 (pin 36), **not** 5V |
+| `GND` | Ground |
+| `IN` | Pico GP20 (pin 26) |
+| `COM` | 5V supply (not checked yet) |
+| `NO` | Pump positive wire (not checked yet) |
+| `NC` | Nothing |
+
+This is a high-level trigger relay: when the code sets GP20 high, `NO` connects to `COM` and the pump runs. When GP20 is low, the pump is off. A low-level trigger relay would work backwards with this code.
+
+### Still to check
+
+The connections shown dashed in the diagram are assumed: power and ground for the screen and DHT22, the 5V supply, and the pump wires. Check them against the finished mister before wiring from this diagram.
 
 ## Code
 

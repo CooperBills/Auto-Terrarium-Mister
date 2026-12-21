@@ -15,4 +15,4 @@ The design is finished and working. We're writing this guide while we build a se
 | `docs/` | Build guide |
 | `code/` | The code that runs the mister |
 | `circuits/` | Wiring diagram |
-| `photos/` | Build photos (added when we get to it) |
+| `photos/` | Part and build photos |
