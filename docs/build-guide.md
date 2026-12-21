@@ -11,7 +11,15 @@ Work in progress. Sections marked **TBD** get filled in as we build our second m
 
 The Pico and the pump share a single 5V USB supply. The pump sits in the water, inside a large deli container with a hole cut in the lid for the cable and pipe.
 
-Set point, spray length, and time between sprays: **TBD**
+A small OLED screen shows the temperature (°F), the humidity, and a counter of the milliseconds since the Pico started. The top line flips randomly between two halves of a message, "dog   and rolly" and "   gy and polly".
+
+| Setting | Value |
+| --- | --- |
+| Sprays when humidity is below | 63% |
+| Spray length | 5 seconds |
+| Minimum time between sprays | 15 minutes |
+
+It can spray as soon as it's plugged in if the humidity is already below 63%.
 
 ## Parts list
 
@@ -20,8 +28,9 @@ Set point, spray length, and time between sprays: **TBD**
 | Raspberry Pi Pico | Plain Pico, sold without headers | 1 | | | Runs the code |
 | Pin headers | TBD | TBD | | | Connect the Pico to the proto board |
 | Solderable proto board | TBD | 1 | | | Everything connects here |
-| Humidity sensor | TBD | 1 | | | |
-| Relay | TBD | 1 | | | Switches the pump |
+| Temperature and humidity sensor | DHT22 | 1 | | | |
+| OLED screen | SSD1306, 128×32, I2C (address `0x3C`) | 1 | | | |
+| Relay | TBD | 1 | | | Switches the pump. The code turns the pump on by setting the pin high |
 | Pump | TBD | 1 | | | Small, submersible, 5V |
 | Mist nozzle | TBD | TBD | | | |
 | Pipe or tubing | TBD | TBD | | | Pump to nozzle |
@@ -34,13 +43,38 @@ TBD
 
 ## Wiring
 
-The Pico mounts on a solderable proto board using pin headers. The sensor, relay, and power all connect through that board.
+The Pico mounts on a solderable proto board using pin headers. The sensor, screen, relay, and power all connect through that board.
 
-Pin connections and diagram: **TBD**
+![Wiring diagram](../circuits/wiring.svg)
+
+These signal connections come from the code:
+
+| Pico pin | Physical pin | Connects to |
+| --- | --- | --- |
+| GP27 | 32 | Screen SCL (clock) |
+| GP26 | 31 | Screen SDA (data) |
+| GP22 | 29 | DHT22 data |
+| GP20 | 26 | Relay input |
+
+**Not checked yet:** the power, ground, and pump connections (dashed in the diagram) are assumed. Check them against the finished mister before wiring from this diagram.
 
 ## Code
 
-TBD
+The program is [`code/main.py`](../code/main.py), version 1.1. It's written in MicroPython.
+
+1. Install MicroPython on the Pico.
+2. Add the `ssd1306` screen library to the Pico. The other libraries come with MicroPython.
+3. Save the program to the Pico as `main.py`, so it starts by itself when the Pico gets power.
+
+Program used to load the code, and MicroPython version: **TBD**
+
+### Settings you can change
+
+| To change | Edit |
+| --- | --- |
+| Humidity set point | `63` in `if hum < 63:` |
+| Spray length, in seconds | `5` in `sleep(5)` |
+| Minimum time between sprays, in milliseconds | `900000` in `spray()` |
 
 ## Assembly
 
@@ -65,4 +99,7 @@ TBD
 
 ## Care and troubleshooting
 
-TBD
+### Known issues in version 1.1
+
+- **Misting can stop after about 12 days.** The Pico's millisecond counter goes back to zero after about 12.4 days, which confuses the 15-minute check. It can then skip sprays for up to about 12 more days, or longer. Unplugging the mister and plugging it back in resets it.
+- **A failed sensor reading stops the program.** Misting stops too, until the mister is unplugged and plugged back in.

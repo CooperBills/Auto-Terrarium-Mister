@@ -13,6 +13,6 @@ The design is finished and working. We're writing this guide while we build a se
 | Folder | Contents |
 | --- | --- |
 | `docs/` | Build guide |
-| `code/` | The code that runs the mister (added when we get to it) |
-| `circuits/` | Wiring diagrams and circuit notes (added when we get to it) |
+| `code/` | The code that runs the mister |
+| `circuits/` | Wiring diagram |
 | `photos/` | Build photos (added when we get to it) |
