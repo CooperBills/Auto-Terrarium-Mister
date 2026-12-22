@@ -27,7 +27,7 @@ It can spray as soon as it's plugged in if the humidity is already below 63%.
 | --- | --- | --- | --- | --- | --- |
 | Raspberry Pi Pico | Plain Pico, sold without headers | 1 | [Raspberry Pi](https://www.raspberrypi.com/products/raspberry-pi-pico/) | | Runs the code |
 | Pin headers | TBD | TBD | | | Connect the Pico to the proto board |
-| Solderable proto board | Adafruit product 4783 | 1 | [Adafruit](https://www.adafruit.com/product/4783) | | Everything connects here |
+| Solderable proto board | Adafruit universal proto board, 2 × 8 cm, 6 × 28 holes at 0.1" spacing (product 4783) | 1 | [Adafruit](https://www.adafruit.com/product/4783) (pack of 3) | $2.25 | Everything connects here. The holes aren't connected to each other |
 | Temperature and humidity sensor | DHT22/AM2302 module, 3V–5.5V | 1 | [Amazon](https://www.amazon.com/dp/B0FK5K45KF) (pack of 3) | | Sensor on a small board, 28.2 × 13.1 mm, with 2.6 mm mounting holes |
 | OLED screen | XIITIA 0.91" blue OLED, SSD1306, 128×32, I2C (address `0x3C`), pins already soldered | 1 | [Amazon](https://www.amazon.com/dp/B0DG8JZ2TT) (pack of 6) | $15.99 | Runs on 3.3V. Comes with jumper cables |
 | Relay module | Teyleten Robot 1-channel 3V/3.3V relay, high-level trigger, optocoupler (relay marked SRD-03VDC-SL-C) | 1 | [Amazon](https://www.amazon.com/dp/B07XGZSYJV) (pack of 5) | $12.99 | Switches the pump |
@@ -37,7 +37,7 @@ It can spray as soon as it's plugged in if the humidity is already below 63%.
 | 5V USB supply | TBD | 1 | | | Shared by the Pico and pump |
 | Water container | Large deli container with lid | 1 | | | Hole cut in the lid for the cable and pipe |
 
-Costs are for the whole pack, from Amazon on 2026-12-22. Most packs have enough for more than one mister.
+Costs are for the whole pack, checked on 2026-12-22. Most packs have enough for more than one mister.
 
 ## Tools
 
@@ -109,7 +109,7 @@ Hole size and photos: **TBD**
 
 ### Electronics
 
-On the proto board, connect points by bridging them with solder, following the pin tables in [Wiring](#wiring).
+The holes on the proto board aren't connected to each other. Make each connection by bridging holes with solder, following the pin tables in [Wiring](#wiring).
 
 Board layout and photos: **TBD**
 
@@ -128,5 +128,5 @@ TBD
 
 ### Known issues in version 1.1
 
-- **Misting can stop after about 12 days.** The Pico's millisecond counter goes back to zero after about 12.4 days, which confuses the 15-minute check. It can then skip sprays for up to about 12 more days, or longer. Unplugging the mister and plugging it back in resets it.
+- **Misting can stop after about 12 days.** The Pico's millisecond counter goes back to zero after about 12.4 days, which confuses the 15-minute check. It can then skip sprays for about 12 more days, or stop spraying for good. Unplugging the mister and plugging it back in resets it.
 - **A failed sensor reading stops the program.** Misting stops too, until the mister is unplugged and plugged back in.
