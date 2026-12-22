@@ -25,10 +25,10 @@ It can spray as soon as it's plugged in if the humidity is already below 63%.
 
 | Part | Exact model | Qty | Where we got it | Cost | Notes |
 | --- | --- | --- | --- | --- | --- |
-| Raspberry Pi Pico | Plain Pico, sold without headers | 1 | [Raspberry Pi](https://www.raspberrypi.com/products/raspberry-pi-pico/) | | Runs the code |
-| Pin headers | TBD | TBD | | | Connect the Pico to the proto board |
+| Raspberry Pi Pico | Plain Pico, sold without headers | 1 | [Raspberry Pi](https://www.raspberrypi.com/products/raspberry-pi-pico/) | $4.00 | Runs the code |
+| Pin headers | 0.1" spacing, one row of 20 | 1 | | | Connect the Pico to the proto board |
 | Solderable proto board | Adafruit universal proto board, 2 × 8 cm, 6 × 28 holes at 0.1" spacing (product 4783) | 1 | [Adafruit](https://www.adafruit.com/product/4783) (pack of 3) | $2.25 | Everything connects here. The holes aren't connected to each other |
-| Temperature and humidity sensor | DHT22/AM2302 module, 3V–5.5V | 1 | [Amazon](https://www.amazon.com/dp/B0FK5K45KF) (pack of 3) | | Sensor on a small board, 28.2 × 13.1 mm, with 2.6 mm mounting holes |
+| Temperature and humidity sensor | DHT22/AM2302 module, 3V–5.5V | 1 | [Amazon](https://www.amazon.com/dp/B0FK5K45KF) (pack of 3) | $7.99 | Sensor on a small board, 28.2 × 13.1 mm, with 2.6 mm mounting holes |
 | OLED screen | XIITIA 0.91" blue OLED, SSD1306, 128×32, I2C (address `0x3C`), pins already soldered | 1 | [Amazon](https://www.amazon.com/dp/B0DG8JZ2TT) (pack of 6) | $15.99 | Runs on 3.3V. Comes with jumper cables |
 | Relay module | Teyleten Robot 1-channel 3V/3.3V relay, high-level trigger, optocoupler (relay marked SRD-03VDC-SL-C) | 1 | [Amazon](https://www.amazon.com/dp/B07XGZSYJV) (pack of 5) | $12.99 | Switches the pump |
 | Pump | QWORK mini submersible pump, DC 3–5V, 150–250 mA (model QS35789) | 1 | [Amazon](https://www.amazon.com/dp/B0F5PKFDRH) (pack of 4) | $7.97 | Comes with two 1 m lengths of clear vinyl tubing |
@@ -37,7 +37,7 @@ It can spray as soon as it's plugged in if the humidity is already below 63%.
 | 5V USB supply | TBD | 1 | | | Shared by the Pico and pump |
 | Water container | Large deli container with lid | 1 | | | Hole cut in the lid for the cable and pipe |
 
-Costs are for the whole pack, checked on 2026-12-22. Most packs have enough for more than one mister.
+Costs are for the whole pack, as of December 2026. Most packs have enough for more than one mister.
 
 ## Tools
 
@@ -45,7 +45,7 @@ TBD
 
 ## Wiring
 
-The Pico mounts on a solderable proto board using pin headers. The sensor, screen, relay, and power all connect through that board.
+The Pico mounts on a solderable proto board using one row of 20 pin headers, on the side with pins 21 to 40. Every pin we use is on that side. The board is too narrow for both rows, so the rest of the Pico hangs off the edge. The sensor, screen, relay, and power all connect through that board.
 
 ![Wiring diagram](../circuits/wiring.svg)
 
@@ -82,7 +82,7 @@ The module has jumper caps that choose whether the relay and the signal share on
 
 ## Code
 
-The program is [`code/main.py`](../code/main.py), version 1.1. It's written in MicroPython.
+The program is [`code/main.py`](../code/main.py), version 1.2. It's written in MicroPython.
 
 1. Install MicroPython on the Pico.
 2. Add the `ssd1306` screen library to the Pico. The other libraries come with MicroPython.
@@ -96,7 +96,7 @@ Program used to load the code, and MicroPython version: **TBD**
 | --- | --- |
 | Humidity set point | `63` in `if hum < 63:` |
 | Spray length, in seconds | `5` in `sleep(5)` |
-| Minimum time between sprays, in milliseconds | `900000` in `spray()` |
+| Minimum time between sprays, in seconds | `900` in `spray()` |
 
 ## Assembly
 
@@ -126,7 +126,13 @@ TBD
 
 ## Care and troubleshooting
 
-### Known issues in version 1.1
+### The screen says "sensor error"
 
-- **Misting can stop after about 12 days.** The Pico's millisecond counter goes back to zero after about 12.4 days, which confuses the 15-minute check. It can then skip sprays for about 12 more days, or stop spraying for good. Unplugging the mister and plugging it back in resets it.
-- **A failed sensor reading stops the program.** Misting stops too, until the mister is unplugged and plugged back in.
+The Pico couldn't read the DHT22. An occasional error is normal, and it tries again every 2 seconds. If the message stays, check the DHT22's wiring. The mister doesn't spray while it can't read the sensor.
+
+### Version history
+
+The version number shows in the bottom right corner of the screen.
+
+- **1.2:** Fixed two problems in 1.1. Not yet tested on a real mister.
+- **1.1:** The version on the first mister. It can stop misting after about 12 days, because the counter it uses for timing resets. It also stops if a sensor reading fails. Unplugging it and plugging it back in fixes both until the next time, and loading 1.2 fixes them for good.

@@ -1,7 +1,7 @@
 from machine import Pin, I2C
 from ssd1306 import SSD1306_I2C
 from random import random
-from time import sleep, ticks_ms
+from time import sleep, ticks_ms, time
 import dht
 
 WIDTH =128 
@@ -17,8 +17,9 @@ last_spray = -1000000
 
 def spray():
     global last_spray
-    now = ticks_ms()
-    if now - last_spray < 900000:
+    # time() counts seconds. ticks_ms() resets about every 12 days, so don't use it here.
+    now = time()
+    if now - last_spray < 900:
         # Skip spray if sprayed in last 15 minutes
         return
     last_spray = now
@@ -27,14 +28,22 @@ def spray():
     pump.value(0)
 
 while True:
+    # The DHT22 needs about 2 seconds between readings
+    sleep(2)
     oled.fill(0)
-    sensor.measure() 
+    try:
+        sensor.measure()
+    except Exception:
+        # Bad reading: skip it and try again
+        oled.text("sensor error", 0, 8)
+        oled.show()
+        continue
     temp = sensor.temperature()*1.8+32
     hum = sensor.humidity()
     oled.text(f"temp: {temp}", 0, 8)
     oled.text(f"hum: {hum}", 0, 16)
     oled.text(f"{ticks_ms()}", 0, 24)
-    oled.text(f"v1.1", 86, 24)
+    oled.text(f"v1.2", 86, 24)
     A = random()
     #oled.text(f"{A}", 0, 0)
     if A >= 0.5:
