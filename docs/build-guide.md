@@ -25,15 +25,15 @@ It can spray as soon as it's plugged in if the humidity is already below 63%.
 
 | Part | Exact model | Qty | Where we got it | Cost | Notes |
 | --- | --- | --- | --- | --- | --- |
-| Raspberry Pi Pico | Plain Pico, sold without headers | 1 | | | Runs the code |
+| Raspberry Pi Pico | Plain Pico, sold without headers | 1 | [Raspberry Pi](https://www.raspberrypi.com/products/raspberry-pi-pico/) | | Runs the code |
 | Pin headers | TBD | TBD | | | Connect the Pico to the proto board |
-| Solderable proto board | TBD | 1 | | | Everything connects here |
+| Solderable proto board | Adafruit product 4783 | 1 | [Adafruit](https://www.adafruit.com/product/4783) | | Everything connects here |
 | Temperature and humidity sensor | DHT22/AM2302 module, 3V–5.5V | 1 | [Amazon](https://www.amazon.com/dp/B0FK5K45KF) (pack of 3) | | Sensor on a small board, 28.2 × 13.1 mm, with 2.6 mm mounting holes |
-| OLED screen | SSD1306, 128×32, I2C (address `0x3C`) | 1 | | | |
+| OLED screen | XIITIA 0.91" blue OLED, SSD1306, 128×32, I2C (address `0x3C`), pins already soldered | 1 | [Amazon](https://www.amazon.com/dp/B0DG8JZ2TT) (pack of 6) | $15.99 | Runs on 3.3V. Comes with jumper cables |
 | Relay module | Teyleten Robot 1-channel 3V/3.3V relay, high-level trigger, optocoupler (relay marked SRD-03VDC-SL-C) | 1 | [Amazon](https://www.amazon.com/dp/B07XGZSYJV) (pack of 5) | $12.99 | Switches the pump |
 | Pump | QWORK mini submersible pump, DC 3–5V, 150–250 mA (model QS35789) | 1 | [Amazon](https://www.amazon.com/dp/B0F5PKFDRH) (pack of 4) | $7.97 | Comes with two 1 m lengths of clear vinyl tubing |
-| Mist nozzle | Mini Skater adjustable copper nozzle, 1/4" barb | TBD | [Amazon](https://www.amazon.com/dp/B07RJQQMBC) (pack of 10) | $7.69 | Adjustable spray. Comes with a hole punch |
-| Pipe or tubing | TBD | TBD | | | Pump to nozzle |
+| Mist nozzle | Mini Skater adjustable copper nozzle, 1/4" barb | 1 | [Amazon](https://www.amazon.com/dp/B07RJQQMBC) (pack of 10) | $7.69 | Set to its tightest setting for a fine mist. Comes with a hole punch |
+| Tubing | Clear vinyl, 1 m | 1 | Comes with the pump | | Pump to nozzle. Fits the nozzle without an adapter |
 | 5V USB supply | TBD | 1 | | | Shared by the Pico and pump |
 | Water container | Large deli container with lid | 1 | | | Hole cut in the lid for the cable and pipe |
 
@@ -109,11 +109,16 @@ Hole size and photos: **TBD**
 
 ### Electronics
 
-TBD
+On the proto board, connect points by bridging them with solder, following the pin tables in [Wiring](#wiring).
+
+Board layout and photos: **TBD**
 
 ### Nozzle and sensor placement
 
-TBD
+1. Push the pump's tubing onto the nozzle. No adapter is needed.
+2. Turn the nozzle to its tightest setting, so it sprays a mist instead of a stream.
+
+Where the nozzle and sensor go in the terrarium: **TBD**
 
 ## Testing and settings
 
