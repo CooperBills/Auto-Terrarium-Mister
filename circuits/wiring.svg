@@ -131,7 +131,7 @@
 <circle cx="1080" cy="325" r="4" fill="#64b5f6"/>
 <circle cx="1110" cy="345" r="4" fill="#64b5f6"/>
 <text x="1062" y="430" font-size="14" text-anchor="end" fill="#222" font-weight="normal">Mist nozzle</text>
-<text x="1066" y="490" font-size="13" text-anchor="end" fill="#555" font-weight="normal">pipe</text>
+<text x="1066" y="490" font-size="13" text-anchor="end" fill="#555" font-weight="normal">tubing</text>
 <path d="M806 565H975V735" fill="none" stroke="#c62828" stroke-width="4"/><path d="M1020 735V577" fill="none" stroke="#333" stroke-width="4"/>
 <rect x="994" y="553" width="52" height="24" rx="6" fill="#fff" stroke="#333" stroke-width="2.5"/>
 <text x="1020" y="570" font-size="14" text-anchor="middle" fill="#333" font-weight="bold">GND</text>

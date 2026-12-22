@@ -4,15 +4,19 @@ A DIY automated mister for a roly-poly (pill bug) terrarium, designed and built 
 
 A Raspberry Pi Pico reads a humidity sensor. When the humidity drops below a set point, it switches a relay that runs a small 5V pump, which sprays mist through a nozzle.
 
-The design is finished and working. We're writing this guide while we build a second one for a family member's terrarium.
+**[Read the build guide](docs/build-guide.md)** for the parts, wiring, code, and assembly steps.
 
-- [Build guide](docs/build-guide.md): how to make one, start to finish
+![Wiring diagram](circuits/wiring.svg)
+
+## Status
+
+The first mister is finished and working. We're writing the guide while we build a second one for a family member's terrarium. The code is at version 1.2, which still needs testing on a real mister.
 
 ## Where things go
 
 | Folder | Contents |
 | --- | --- |
-| `docs/` | Build guide |
-| `code/` | The code that runs the mister |
-| `circuits/` | Wiring diagram |
-| `photos/` | Part and build photos |
+| [`docs/`](docs) | Build guide |
+| [`code/`](code) | The code that runs the mister |
+| [`circuits/`](circuits) | Wiring diagram |
+| [`photos/`](photos) | Part photos, with build photos to come |

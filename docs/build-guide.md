@@ -1,17 +1,27 @@
 # Build guide
 
-Work in progress. Sections marked **TBD** get filled in as we build our second mister.
+How to build an automated mister for a roly-poly terrarium. We're adding photos and the last few details as we build our second one. See [Still to add](#still-to-add).
+
+1. [How it works](#how-it-works)
+2. [Parts list](#parts-list)
+3. [Tools](#tools)
+4. [Wiring](#wiring)
+5. [Assembly](#assembly)
+6. [Code](#code)
+7. [Testing](#testing)
+8. [Troubleshooting](#troubleshooting)
+9. [Version history](#version-history)
 
 ## How it works
 
 1. A humidity sensor measures the air in the terrarium.
 2. A Raspberry Pi Pico reads the sensor and compares it to a set humidity point.
-3. While the humidity is below that point, the Pico periodically switches on a relay.
-4. The relay turns on a small submersible pump, which pushes water up a pipe and out through a mist nozzle.
+3. If the humidity is below that point, the Pico switches on a relay for a few seconds, then waits before it can spray again.
+4. The relay turns on a small submersible pump, which pushes water up a tube and out through a mist nozzle.
 
-The Pico and the pump share a single 5V USB supply. The pump sits in the water, inside a large deli container with a hole cut in the lid for the cable and pipe.
+The Pico and the pump share a single 5V USB supply. The pump sits in the water, inside a large deli container with a hole cut in the lid for the cable and tubing.
 
-A small OLED screen shows the temperature (°F), the humidity, and a counter of the milliseconds since the Pico started. The top line flips randomly between two halves of a message, "dog   and rolly" and "   gy and polly".
+A small OLED screen shows the temperature (°F), the humidity, and a counter of the milliseconds since the Pico started. The top line flips at random between two parts of a message, "dog   and rolly" and "   gy and polly".
 
 | Setting | Value |
 | --- | --- |
@@ -34,14 +44,18 @@ It can spray as soon as it's plugged in if the humidity is already below 63%.
 | Pump | QWORK mini submersible pump, DC 3–5V, 150–250 mA (model QS35789) | 1 | [Amazon](https://www.amazon.com/dp/B0F5PKFDRH) (pack of 4) | $7.97 | Comes with two 1 m lengths of clear vinyl tubing |
 | Mist nozzle | Mini Skater adjustable copper nozzle, 1/4" barb | 1 | [Amazon](https://www.amazon.com/dp/B07RJQQMBC) (pack of 10) | $7.69 | Set to its tightest setting for a fine mist. Comes with a hole punch |
 | Tubing | Clear vinyl, 1 m | 1 | Comes with the pump | | Pump to nozzle. Fits the nozzle without an adapter |
-| 5V USB supply | TBD | 1 | | | Shared by the Pico and pump |
-| Water container | Large deli container with lid | 1 | | | Hole cut in the lid for the cable and pipe |
+| 5V USB power supply and cable | Micro-USB cable to fit the Pico | 1 | | | Shared by the Pico and pump |
+| Water container | Large deli container with lid | 1 | | | Hole cut in the lid for the cable and tubing |
 
-Costs are for the whole pack, as of December 2026. Most packs have enough for more than one mister.
+Costs are for the whole pack, as of December 2026. One of every pack with a listed price comes to about $59, and most packs have enough for more than one mister. That leaves out the pin headers, USB power supply, and water container.
 
 ## Tools
 
-TBD
+- Soldering iron and solder
+- Small screwdriver, for the relay's screw terminals
+- Something to cut a hole in the plastic lid
+- Computer with [Thonny](https://thonny.org), to load the code
+- USB cable that carries data, not just power
 
 ## Wiring
 
@@ -80,15 +94,33 @@ This is a high-level trigger relay: when the code sets GP20 high, `NO` connects 
 
 The module has jumper caps that choose whether the relay and the signal share one power supply. The seller recommends sharing, and this build powers both from 3V3, so leave the caps on.
 
+## Assembly
+
+### Water container
+
+1. Cut a hole in the deli container's lid, big enough for the pump's cable and tubing.
+2. Put the pump in the container and run the cable and tubing out through the lid.
+
+### Electronics
+
+The holes on the proto board aren't connected to each other. Make each connection by bridging holes with solder, following the pin tables in [Wiring](#wiring).
+
+### Nozzle and sensor placement
+
+1. Push the pump's tubing onto the nozzle. No adapter is needed.
+2. Turn the nozzle to its tightest setting, so it sprays a mist instead of a stream.
+
 ## Code
 
 The program is [`code/main.py`](../code/main.py), version 1.2. It's written in MicroPython.
 
-1. Install MicroPython on the Pico.
-2. Add the `ssd1306` screen library to the Pico. The other libraries come with MicroPython.
-3. Save the program to the Pico as `main.py`, so it starts by itself when the Pico gets power.
+We load it with [Thonny](https://thonny.org), a free Python editor. Menu names can vary a little between versions.
 
-Program used to load the code, and MicroPython version: **TBD**
+1. **Connect the Pico.** Hold down its `BOOTSEL` button while you plug it into the computer, then let go.
+2. **Install MicroPython.** In Thonny, open **Tools > Options > Interpreter**, choose **MicroPython (Raspberry Pi Pico)**, and use the link there to install MicroPython. You only do this once per Pico.
+3. **Add the screen library.** Open **Tools > Manage packages**, search for `ssd1306`, and install it. The other libraries come with MicroPython.
+4. **Save the program.** Open `code/main.py`, choose **File > Save copy**, pick the Pico, and name it `main.py`. The name matters: it's what makes the program start by itself when the Pico gets power.
+5. **Restart it.** Unplug the Pico and plug it back in.
 
 ### Settings you can change
 
@@ -98,41 +130,31 @@ Program used to load the code, and MicroPython version: **TBD**
 | Spray length, in seconds | `5` in `sleep(5)` |
 | Minimum time between sprays, in seconds | `900` in `spray()` |
 
-## Assembly
+## Testing
 
-### Water container
+Put the pump underwater before you plug anything in, because it can spray within a few seconds.
 
-1. Cut a hole in the deli container's lid, big enough for the pump's cable and pipe.
-2. Put the pump in the container and run the cable and pipe out through the lid.
+1. **Screen:** plug it in. The screen should show the temperature, the humidity, and the version number.
+2. **Spray:** if the humidity is below 63%, the pump should run for 5 seconds. If the room is more humid than that, raise the set point for the test, then put it back.
+3. **Bad sensor:** unplug the mister, disconnect the DHT22's data wire, and plug it back in. It should show "sensor error" and not spray. Unplug it again before you reconnect the wire.
 
-Hole size and photos: **TBD**
-
-### Electronics
-
-The holes on the proto board aren't connected to each other. Make each connection by bridging holes with solder, following the pin tables in [Wiring](#wiring).
-
-Board layout and photos: **TBD**
-
-### Nozzle and sensor placement
-
-1. Push the pump's tubing onto the nozzle. No adapter is needed.
-2. Turn the nozzle to its tightest setting, so it sprays a mist instead of a stream.
-
-Where the nozzle and sensor go in the terrarium: **TBD**
-
-## Testing and settings
-
-TBD
-
-## Care and troubleshooting
+## Troubleshooting
 
 ### The screen says "sensor error"
 
 The Pico couldn't read the DHT22. An occasional error is normal, and it tries again every 2 seconds. If the message stays, check the DHT22's wiring. The mister doesn't spray while it can't read the sensor.
 
-### Version history
+## Version history
 
 The version number shows in the bottom right corner of the screen.
 
 - **1.2:** Fixed two problems in 1.1. Not yet tested on a real mister.
 - **1.1:** The version on the first mister. It can stop misting after about 12 days, because the counter it uses for timing resets. It also stops if a sensor reading fails. Unplugging it and plugging it back in fixes both until the next time, and loading 1.2 fixes them for good.
+
+## Still to add
+
+- Photos of the proto board layout, front and back
+- Photos of the finished mister, and the size of the hole in the lid
+- Where the nozzle, sensor, and electronics go in the terrarium, and what holds them in place
+- Which USB power supply we use
+- Results from testing version 1.2 on the new mister
