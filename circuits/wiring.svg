@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="Wiring diagram for the terrarium mister">
 <rect width="1200" height="860" fill="#fff"/>
-<text x="60" y="42" font-size="26" text-anchor="start" fill="#222" font-weight="bold">Terrarium mister wiring (draft)</text>
+<text x="60" y="42" font-size="26" text-anchor="start" fill="#222" font-weight="bold">Terrarium mister wiring</text>
 <rect x="60" y="100" width="200" height="625" rx="12" fill="#e3f2e6" stroke="#2e7d32" stroke-width="2.5"/>
 <rect x="125" y="82" width="70" height="38" rx="4" fill="#cfd4d8" stroke="#666" stroke-width="2"/>
 <text x="160" y="107" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">USB</text>
@@ -48,10 +48,10 @@
 <circle cx="260" cy="700" r="7" fill="#ddd" stroke="#666"/>
 <text x="246" y="705" font-size="14" text-anchor="end" fill="#7a8a7d" font-weight="normal">GP16 · 21</text>
 <path d="M267 130H300" fill="none" stroke="#c62828" stroke-width="4" stroke-linejoin="round"/>
-<rect x="300" y="118" width="52" height="24" rx="6" fill="#fff" stroke="#c62828" stroke-width="2.5" stroke-dasharray="5 3"/>
+<rect x="300" y="118" width="52" height="24" rx="6" fill="#fff" stroke="#c62828" stroke-width="2.5"/>
 <text x="326" y="135" font-size="14" text-anchor="middle" fill="#c62828" font-weight="bold">5V</text>
 <path d="M267 190H300" fill="none" stroke="#333" stroke-width="4" stroke-linejoin="round"/>
-<rect x="300" y="178" width="52" height="24" rx="6" fill="#fff" stroke="#333" stroke-width="2.5" stroke-dasharray="5 3"/>
+<rect x="300" y="178" width="52" height="24" rx="6" fill="#fff" stroke="#333" stroke-width="2.5"/>
 <text x="326" y="195" font-size="14" text-anchor="middle" fill="#333" font-weight="bold">GND</text>
 <path d="M267 250H300" fill="none" stroke="#e07000" stroke-width="4" stroke-linejoin="round"/>
 <rect x="300" y="238" width="52" height="24" rx="6" fill="#fff" stroke="#e07000" stroke-width="2.5"/>
@@ -62,12 +62,12 @@
 <circle cx="560" cy="130" r="6" fill="#f2c200" stroke="#666"/>
 <text x="574" y="135" font-size="14" text-anchor="start" fill="#222" font-weight="normal">VCC</text>
 <path d="M554 130H536" fill="none" stroke="#e07000" stroke-width="4" stroke-linejoin="round"/>
-<rect x="484" y="118" width="52" height="24" rx="6" fill="#fff" stroke="#e07000" stroke-width="2.5" stroke-dasharray="5 3"/>
+<rect x="484" y="118" width="52" height="24" rx="6" fill="#fff" stroke="#e07000" stroke-width="2.5"/>
 <text x="510" y="135" font-size="14" text-anchor="middle" fill="#e07000" font-weight="bold">3V3</text>
 <circle cx="560" cy="165" r="6" fill="#f2c200" stroke="#666"/>
 <text x="574" y="170" font-size="14" text-anchor="start" fill="#222" font-weight="normal">GND</text>
 <path d="M554 165H536" fill="none" stroke="#333" stroke-width="4" stroke-linejoin="round"/>
-<rect x="484" y="153" width="52" height="24" rx="6" fill="#fff" stroke="#333" stroke-width="2.5" stroke-dasharray="5 3"/>
+<rect x="484" y="153" width="52" height="24" rx="6" fill="#fff" stroke="#333" stroke-width="2.5"/>
 <text x="510" y="170" font-size="14" text-anchor="middle" fill="#333" font-weight="bold">GND</text>
 <circle cx="560" cy="200" r="6" fill="#f2c200" stroke="#666"/>
 <text x="574" y="205" font-size="14" text-anchor="start" fill="#222" font-weight="normal">SCL</text>
@@ -79,12 +79,12 @@
 <circle cx="560" cy="345" r="6" fill="#f2c200" stroke="#666"/>
 <text x="574" y="350" font-size="14" text-anchor="start" fill="#222" font-weight="normal">VCC</text>
 <path d="M554 345H536" fill="none" stroke="#e07000" stroke-width="4" stroke-linejoin="round"/>
-<rect x="484" y="333" width="52" height="24" rx="6" fill="#fff" stroke="#e07000" stroke-width="2.5" stroke-dasharray="5 3"/>
+<rect x="484" y="333" width="52" height="24" rx="6" fill="#fff" stroke="#e07000" stroke-width="2.5"/>
 <text x="510" y="350" font-size="14" text-anchor="middle" fill="#e07000" font-weight="bold">3V3</text>
 <circle cx="560" cy="380" r="6" fill="#f2c200" stroke="#666"/>
 <text x="574" y="385" font-size="14" text-anchor="start" fill="#222" font-weight="normal">GND</text>
 <path d="M554 380H536" fill="none" stroke="#333" stroke-width="4" stroke-linejoin="round"/>
-<rect x="484" y="368" width="52" height="24" rx="6" fill="#fff" stroke="#333" stroke-width="2.5" stroke-dasharray="5 3"/>
+<rect x="484" y="368" width="52" height="24" rx="6" fill="#fff" stroke="#333" stroke-width="2.5"/>
 <text x="510" y="385" font-size="14" text-anchor="middle" fill="#333" font-weight="bold">GND</text>
 <circle cx="560" cy="420" r="6" fill="#f2c200" stroke="#666"/>
 <text x="574" y="425" font-size="14" text-anchor="start" fill="#222" font-weight="normal">DATA</text>
@@ -118,7 +118,7 @@
 <circle cx="800" cy="640" r="6" fill="#f2c200" stroke="#666"/>
 <text x="786" y="645" font-size="14" text-anchor="end" fill="#222" font-weight="normal">NC (unused)</text>
 <path d="M806 605H834" fill="none" stroke="#c62828" stroke-width="4" stroke-linejoin="round"/>
-<rect x="834" y="593" width="52" height="24" rx="6" fill="#fff" stroke="#c62828" stroke-width="2.5" stroke-dasharray="5 3"/>
+<rect x="834" y="593" width="52" height="24" rx="6" fill="#fff" stroke="#c62828" stroke-width="2.5"/>
 <text x="860" y="610" font-size="14" text-anchor="middle" fill="#c62828" font-weight="bold">5V</text>
 <rect x="935" y="690" width="190" height="105" fill="#bbdefb"/><path d="M930 640L940 800H1120L1130 640" fill="none" stroke="#607d8b" stroke-width="3"/><rect x="920" y="628" width="220" height="12" rx="4" fill="#cfd8dc" stroke="#607d8b" stroke-width="2"/>
 <path d="M1080 735V420" stroke="#90a4ae" stroke-width="10" fill="none"/><path d="M1068 420H1092L1086 398H1074Z" fill="#546e7a"/>
@@ -132,16 +132,11 @@
 <circle cx="1110" cy="345" r="4" fill="#64b5f6"/>
 <text x="1062" y="430" font-size="14" text-anchor="end" fill="#222" font-weight="normal">Mist nozzle</text>
 <text x="1066" y="490" font-size="13" text-anchor="end" fill="#555" font-weight="normal">pipe</text>
-<path d="M806 565H975V735" fill="none" stroke="#c62828" stroke-width="4" stroke-dasharray="9 5"/><path d="M1020 735V577" fill="none" stroke="#333" stroke-width="4" stroke-dasharray="9 5"/>
-<rect x="994" y="553" width="52" height="24" rx="6" fill="#fff" stroke="#333" stroke-width="2.5" stroke-dasharray="5 3"/>
+<path d="M806 565H975V735" fill="none" stroke="#c62828" stroke-width="4"/><path d="M1020 735V577" fill="none" stroke="#333" stroke-width="4"/>
+<rect x="994" y="553" width="52" height="24" rx="6" fill="#fff" stroke="#333" stroke-width="2.5"/>
 <text x="1020" y="570" font-size="14" text-anchor="middle" fill="#333" font-weight="bold">GND</text>
 <rect x="960" y="735" width="140" height="48" rx="12" fill="#eceff1" stroke="#455a64" stroke-width="2.5"/>
 <text x="1030" y="764" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">5V pump</text>
 <text x="1030" y="824" font-size="14" text-anchor="middle" fill="#555" font-weight="normal">Deli container of water</text>
-<path d="M60 765H110" fill="none" stroke="#1565c0" stroke-width="4" stroke-linejoin="round"/>
-<text x="122" y="770" font-size="14" text-anchor="start" fill="#222" font-weight="normal">Solid: confirmed by the code or by the builders</text>
-<rect x="60" y="788" width="52" height="24" rx="6" fill="#fff" stroke="#c62828" stroke-width="2.5" stroke-dasharray="5 3"/>
-<text x="86" y="805" font-size="14" text-anchor="middle" fill="#c62828" font-weight="bold">5V</text>
-<text x="122" y="805" font-size="14" text-anchor="start" fill="#222" font-weight="normal">Dashed tags and wires: assumed. Check them against the real build.</text>
-<text x="60" y="838" font-size="14" text-anchor="start" fill="#444" font-weight="normal">Matching 5V, 3V3 and GND tags are connected together. Pins show name · physical pin number.</text>
+<text x="60" y="770" font-size="14" text-anchor="start" fill="#444" font-weight="normal">Matching 5V, 3V3 and GND tags are connected together. Pins show name · physical pin number.</text>
 </svg>

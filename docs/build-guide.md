@@ -47,7 +47,7 @@ The Pico mounts on a solderable proto board using pin headers. The sensor, scree
 
 ![Wiring diagram](../circuits/wiring.svg)
 
-These signal connections come from the code:
+Tags with the same name (5V, 3V3, or GND) are all connected together.
 
 | Pico pin | Physical pin | Connects to |
 | --- | --- | --- |
@@ -55,6 +55,11 @@ These signal connections come from the code:
 | GP26 | 31 | Screen SDA (data) |
 | GP22 | 29 | DHT22 data |
 | GP20 | 26 | Relay `IN` |
+| 3V3 | 36 | Power for the screen, DHT22, and relay module |
+| VBUS | 40 | Relay `COM`, which feeds 5V to the pump |
+| GND | 38, or any other GND pin | Ground for the screen, DHT22, relay module, and pump |
+
+The USB cable plugs into the Pico. `VBUS` passes the USB cable's 5V along to the pump.
 
 ### Relay
 
@@ -65,15 +70,11 @@ These signal connections come from the code:
 | `VCC` | Pico 3V3 (pin 36), **not** 5V |
 | `GND` | Ground |
 | `IN` | Pico GP20 (pin 26) |
-| `COM` | 5V supply (not checked yet) |
-| `NO` | Pump positive wire (not checked yet) |
+| `COM` | Pico VBUS (pin 40), 5V |
+| `NO` | Pump positive wire |
 | `NC` | Nothing |
 
 This is a high-level trigger relay: when the code sets GP20 high, `NO` connects to `COM` and the pump runs. When GP20 is low, the pump is off. A low-level trigger relay would work backwards with this code.
-
-### Still to check
-
-The connections shown dashed in the diagram are assumed: power and ground for the screen and DHT22, the 5V supply, and the pump wires. Check them against the finished mister before wiring from this diagram.
 
 ## Code
 
