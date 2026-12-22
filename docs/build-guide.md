@@ -28,11 +28,11 @@ It can spray as soon as it's plugged in if the humidity is already below 63%.
 | Raspberry Pi Pico | Plain Pico, sold without headers | 1 | | | Runs the code |
 | Pin headers | TBD | TBD | | | Connect the Pico to the proto board |
 | Solderable proto board | TBD | 1 | | | Everything connects here |
-| Temperature and humidity sensor | DHT22 | 1 | | | |
+| Temperature and humidity sensor | DHT22 | 1 | [Amazon](https://a.co/d/08IRAMes) | | |
 | OLED screen | SSD1306, 128×32, I2C (address `0x3C`) | 1 | | | |
-| Relay module | Teyleten Robot 1-channel 3V/3.3V relay, high-level trigger, optocoupler (relay marked SRD-03VDC-SL-C) | 1 | Amazon (pack of 5) | | Switches the pump |
-| Pump | TBD | 1 | | | Small, submersible, 5V |
-| Mist nozzle | TBD | TBD | | | |
+| Relay module | Teyleten Robot 1-channel 3V/3.3V relay, high-level trigger, optocoupler (relay marked SRD-03VDC-SL-C) | 1 | [Amazon](https://a.co/d/0ifeK4ri) (pack of 5) | | Switches the pump |
+| Pump | TBD | 1 | [Amazon](https://a.co/d/0dBEIDuW) | | Small, submersible, 5V |
+| Mist nozzle | TBD | TBD | [Amazon](https://a.co/d/0i0F3H1G) | | |
 | Pipe or tubing | TBD | TBD | | | Pump to nozzle |
 | 5V USB supply | TBD | 1 | | | Shared by the Pico and pump |
 | Water container | Large deli container with lid | 1 | | | Hole cut in the lid for the cable and pipe |
