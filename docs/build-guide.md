@@ -28,14 +28,16 @@ It can spray as soon as it's plugged in if the humidity is already below 63%.
 | Raspberry Pi Pico | Plain Pico, sold without headers | 1 | | | Runs the code |
 | Pin headers | TBD | TBD | | | Connect the Pico to the proto board |
 | Solderable proto board | TBD | 1 | | | Everything connects here |
-| Temperature and humidity sensor | DHT22 | 1 | [Amazon](https://a.co/d/08IRAMes) | | |
+| Temperature and humidity sensor | DHT22/AM2302 module, 3V–5.5V | 1 | [Amazon](https://www.amazon.com/dp/B0FK5K45KF) (pack of 3) | | Sensor on a small board, 28.2 × 13.1 mm, with 2.6 mm mounting holes |
 | OLED screen | SSD1306, 128×32, I2C (address `0x3C`) | 1 | | | |
-| Relay module | Teyleten Robot 1-channel 3V/3.3V relay, high-level trigger, optocoupler (relay marked SRD-03VDC-SL-C) | 1 | [Amazon](https://a.co/d/0ifeK4ri) (pack of 5) | | Switches the pump |
-| Pump | TBD | 1 | [Amazon](https://a.co/d/0dBEIDuW) | | Small, submersible, 5V |
-| Mist nozzle | TBD | TBD | [Amazon](https://a.co/d/0i0F3H1G) | | |
+| Relay module | Teyleten Robot 1-channel 3V/3.3V relay, high-level trigger, optocoupler (relay marked SRD-03VDC-SL-C) | 1 | [Amazon](https://www.amazon.com/dp/B07XGZSYJV) (pack of 5) | $12.99 | Switches the pump |
+| Pump | QWORK mini submersible pump, DC 3–5V, 150–250 mA (model QS35789) | 1 | [Amazon](https://www.amazon.com/dp/B0F5PKFDRH) (pack of 4) | $7.97 | Comes with two 1 m lengths of clear vinyl tubing |
+| Mist nozzle | Mini Skater adjustable copper nozzle, 1/4" barb | TBD | [Amazon](https://www.amazon.com/dp/B07RJQQMBC) (pack of 10) | $7.69 | Adjustable spray. Comes with a hole punch |
 | Pipe or tubing | TBD | TBD | | | Pump to nozzle |
 | 5V USB supply | TBD | 1 | | | Shared by the Pico and pump |
 | Water container | Large deli container with lid | 1 | | | Hole cut in the lid for the cable and pipe |
+
+Costs are for the whole pack, from Amazon on 2026-12-22. Most packs have enough for more than one mister.
 
 ## Tools
 
@@ -75,6 +77,8 @@ The USB cable plugs into the Pico. `VBUS` passes the USB cable's 5V along to the
 | `NC` | Nothing |
 
 This is a high-level trigger relay: when the code sets GP20 high, `NO` connects to `COM` and the pump runs. When GP20 is low, the pump is off. A low-level trigger relay would work backwards with this code.
+
+The module has jumper caps that choose whether the relay and the signal share one power supply. The seller recommends sharing, and this build powers both from 3V3, so leave the caps on.
 
 ## Code
 
