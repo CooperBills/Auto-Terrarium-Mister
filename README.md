@@ -10,7 +10,7 @@ A Raspberry Pi Pico reads a humidity sensor. When the humidity drops below a set
 
 ## Status
 
-The first mister is finished and working. We're writing the guide while we build a second one for a family member's terrarium. The code is at version 1.2, which still needs testing on a real mister.
+The first mister is finished and working. We're writing the guide while we build a second one for a family member's terrarium. The code is at version 1.2, tested and working.
 
 ## Where things go
 

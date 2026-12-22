@@ -148,7 +148,7 @@ The Pico couldn't read the DHT22. An occasional error is normal, and it tries ag
 
 The version number shows in the bottom right corner of the screen.
 
-- **1.2:** Fixed two problems in 1.1. Not yet tested on a real mister.
+- **1.2:** Fixed two problems in 1.1. Tested and working.
 - **1.1:** The version on the first mister. It can stop misting after about 12 days, because the counter it uses for timing resets. It also stops if a sensor reading fails. Unplugging it and plugging it back in fixes both until the next time, and loading 1.2 fixes them for good.
 
 ## Still to add
@@ -157,4 +157,3 @@ The version number shows in the bottom right corner of the screen.
 - Photos of the finished mister, and the size of the hole in the lid
 - Where the nozzle, sensor, and electronics go in the terrarium, and what holds them in place
 - Which USB power supply we use
-- Results from testing version 1.2 on the new mister
