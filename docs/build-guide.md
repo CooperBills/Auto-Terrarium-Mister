@@ -116,11 +116,27 @@ The program is [`code/main.py`](../code/main.py), version 1.4. It's written in M
 
 We load it with [Thonny](https://thonny.org), a free Python editor. Menu names can vary a little between versions.
 
+### One-time setup
+
+Do this once for each new Pico.
+
 1. **Connect the Pico.** Hold down its `BOOTSEL` button while you plug it into the computer, then let go.
-2. **Install MicroPython.** In Thonny, open **Tools > Options > Interpreter**, choose **MicroPython (Raspberry Pi Pico)**, and use the link there to install MicroPython. You only do this once per Pico.
-3. **Add the screen library.** Open **Tools > Manage packages**, search for `ssd1306`, and install it. The other libraries come with MicroPython.
-4. **Save the program.** Open `code/main.py`, choose **File > Save copy**, pick the Pico, and name it `main.py`. The name matters: it's what makes the program start by itself when the Pico gets power.
-5. **Restart it.** Unplug the Pico and plug it back in.
+2. **Install MicroPython.** In Thonny, open **Tools > Options > Interpreter**, choose **MicroPython (Raspberry Pi Pico)**, and use the link there to install MicroPython.
+3. **Install the missing module.** With the Pico still connected, open **Tools > Manage packages**, search for `ssd1306`, and install it. This is the screen's module, and it doesn't come with MicroPython. The program can't start without it.
+4. **Check the modules.** Type this in Thonny's Shell and press Enter:
+
+   ```python
+   import ssd1306, dht
+   ```
+
+   If nothing prints, both are ready. If it says `no module named` and a name, install that one the same way. `dht`, the sensor's module, normally comes with MicroPython.
+
+### Load the program
+
+Do this the first time, and again whenever the code changes.
+
+1. **Save it to the Pico.** Open `code/main.py`, choose **File > Save copy**, pick the Pico, and name it `main.py`. The name matters: it's what makes the program start by itself when the Pico gets power.
+2. **Restart it.** Unplug the Pico and plug it back in. The screen should say "starting up..." for a moment, then show the readings.
 
 ### Settings you can change
 
@@ -143,6 +159,10 @@ Put the pump underwater before you plug anything in, because it can spray within
 
 ## Troubleshooting
 
+### The screen stays blank
+
+A missing module is a likely cause, because the program stops before it can turn the screen on. Connect the Pico to Thonny and run `main.py`. If the Shell says `no module named` and a name, install that module as described in [One-time setup](#one-time-setup). If there's no module error, check the screen's wiring.
+
 ### The screen says "sensor error"
 
 The Pico couldn't read the DHT22. The mister doesn't spray while this is showing.
@@ -156,7 +176,7 @@ It tries again about every 2 seconds, and the count shows how many readings in a
 
 The version number shows in the bottom right corner of the screen.
 
-- **1.4:** Moved the settings to the top of the program. Not yet tested on a real mister.
+- **1.4:** Moved the settings to the top of the program and added a "starting up..." screen. Not yet tested on a real mister.
 - **1.3:** Added the error count, and the screen updates about 4 times a second again. Not yet tested on a real mister.
 - **1.2:** Fixed two problems in 1.1. Tested and working.
 - **1.1:** The version on the first mister. It can stop misting after about 12 days, because the counter it uses for timing resets. It also stops if a sensor reading fails. Unplugging it and plugging it back in fixes both until the next time, and loading 1.2 or later fixes them for good.

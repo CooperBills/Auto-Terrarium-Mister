@@ -68,7 +68,13 @@ def draw_screen():
 errors = 0
 
 # Give the sensor time to start up
-sleep(2)
+sleep(1)
+
+oled.fill(0)
+oled.text("starting up...", 0, 8)
+oled.show()
+
+sleep(1)
 
 while True:
     try:
