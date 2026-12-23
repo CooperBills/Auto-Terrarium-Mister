@@ -70,10 +70,13 @@ Tags with the same name (5V, 3V3, or GND) are all connected together.
 | GP27 | 32 | Screen SCL (clock) |
 | GP26 | 31 | Screen SDA (data) |
 | GP22 | 29 | DHT22 data |
+| GP21 | 27 | DHT22 power (`VCC`) |
 | GP20 | 26 | Relay `IN` |
-| 3V3 | 36 | Power for the screen, DHT22, and relay module |
+| 3V3 | 36 | Power for the screen and relay module |
 | VBUS | 40 | Relay `COM`, which feeds 5V to the pump |
 | GND | 38, or any other GND pin | Ground for the screen, DHT22, relay module, and pump |
+
+The DHT22 gets its power from `GP21` instead of 3V3 so the Pico can turn it off and on. The sensor can lock up, and cutting its power is what clears it.
 
 The USB cable plugs into the Pico. `VBUS` passes the USB cable's 5V along to the pump.
 
@@ -112,7 +115,7 @@ The holes on the proto board aren't connected to each other. Make each connectio
 
 ## Code
 
-The program is [`code/main.py`](../code/main.py), version 1.4. It's written in MicroPython.
+The program is [`code/main.py`](../code/main.py), version 1.5. It's written in MicroPython.
 
 We load it with [Thonny](https://thonny.org), a free Python editor. Menu names can vary a little between versions.
 
@@ -169,15 +172,18 @@ The Pico couldn't read the DHT22. The mister doesn't spray while this is showing
 
 It tries again about every 2 seconds, and the count shows how many readings in a row have failed. An occasional error that clears by itself is normal.
 
-- **The count keeps climbing:** the program is running, but the sensor isn't answering. Unplug the mister and plug it back in, which restarts the sensor. If the error comes back, check the DHT22's wiring.
-- **The count and the number in the bottom left are frozen:** the program has stopped. Unplug the mister and plug it back in.
+After every 5 failed readings in a row, the Pico turns the sensor off and on, and the screen says "sensor restart". That should clear a locked-up sensor in under a minute.
+
+- **The count keeps climbing past about 20:** restarting the sensor isn't helping. Check that its power wire goes to `GP21`, check its other wires, then try a spare sensor.
+- **The count and the number in the bottom left are frozen for more than about 10 seconds:** the program has stopped. Unplug the mister and plug it back in.
 
 ## Version history
 
 The version number shows in the bottom right corner of the screen.
 
-- **1.4:** Moved the settings to the top of the program and added a "starting up..." screen. Not yet tested on a real mister.
-- **1.3:** Added the error count, and the screen updates about 4 times a second again. Not yet tested on a real mister.
+- **1.5:** The Pico restarts the sensor by itself when it stops answering. Not yet tested on a real mister. **Needs a wiring change:** the DHT22's power wire moves from 3V3 (pin 36) to `GP21` (pin 27). Load 1.5 before moving the wire, because older versions don't turn `GP21` on.
+- **1.4:** Moved the settings to the top of the program and added a "starting up..." screen.
+- **1.3:** Added the error count, and the screen updates about 4 times a second again.
 - **1.2:** Fixed two problems in 1.1. Tested and working.
 - **1.1:** The version on the first mister. It can stop misting after about 12 days, because the counter it uses for timing resets. It also stops if a sensor reading fails. Unplugging it and plugging it back in fixes both until the next time, and loading 1.2 or later fixes them for good.
 
