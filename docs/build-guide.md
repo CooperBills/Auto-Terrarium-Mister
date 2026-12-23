@@ -112,7 +112,7 @@ The holes on the proto board aren't connected to each other. Make each connectio
 
 ## Code
 
-The program is [`code/main.py`](../code/main.py), version 1.3. It's written in MicroPython.
+The program is [`code/main.py`](../code/main.py), version 1.4. It's written in MicroPython.
 
 We load it with [Thonny](https://thonny.org), a free Python editor. Menu names can vary a little between versions.
 
@@ -124,18 +124,21 @@ We load it with [Thonny](https://thonny.org), a free Python editor. Menu names c
 
 ### Settings you can change
 
-| To change | Edit |
-| --- | --- |
-| Humidity set point | `63` in `sensor.humidity() < 63` |
-| Spray length, in seconds | `5` in `sleep(5)`, in `spray()` |
-| Minimum time between sprays, in seconds | `900` in `spray()` |
+The settings are at the top of `main.py`. Change the value after the `=`, save the file to the Pico, and restart it.
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| `HUMIDITY_SET_POINT` | `63` | Sprays when the humidity is below this percent |
+| `SPRAY_SECONDS` | `5` | How long each spray lasts |
+| `MINUTES_BETWEEN_SPRAYS` | `15` | Shortest time between sprays |
+| `MESSAGE_1` and `MESSAGE_2` | `"dog   and rolly"` and `"   gy and polly "` | The top line of the screen flips between these. Each fits up to 16 characters, counting spaces |
 
 ## Testing
 
 Put the pump underwater before you plug anything in, because it can spray within a few seconds.
 
 1. **Screen:** plug it in. The screen should show the temperature, the humidity, and the version number.
-2. **Spray:** if the humidity is below 63%, the pump should run for 5 seconds. If the room is more humid than that, raise the set point for the test, then put it back.
+2. **Spray:** if the humidity is below 63%, the pump should run for 5 seconds. If the room is more humid than that, raise `HUMIDITY_SET_POINT` for the test, then put it back.
 3. **Bad sensor:** unplug the mister, disconnect the DHT22's data wire, and plug it back in. It should show "sensor error" and not spray. Unplug it again before you reconnect the wire.
 
 ## Troubleshooting
@@ -153,6 +156,7 @@ It tries again about every 2 seconds, and the count shows how many readings in a
 
 The version number shows in the bottom right corner of the screen.
 
+- **1.4:** Moved the settings to the top of the program. Not yet tested on a real mister.
 - **1.3:** Added the error count, and the screen updates about 4 times a second again. Not yet tested on a real mister.
 - **1.2:** Fixed two problems in 1.1. Tested and working.
 - **1.1:** The version on the first mister. It can stop misting after about 12 days, because the counter it uses for timing resets. It also stops if a sensor reading fails. Unplugging it and plugging it back in fixes both until the next time, and loading 1.2 or later fixes them for good.

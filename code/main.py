@@ -4,6 +4,23 @@ from random import random
 from time import sleep, ticks_ms, time
 import dht
 
+# ---- Settings you can change ----
+
+# Spray when the humidity is below this (percent)
+HUMIDITY_SET_POINT = 63
+
+# How long each spray lasts
+SPRAY_SECONDS = 5
+
+# Shortest time between sprays
+MINUTES_BETWEEN_SPRAYS = 15
+
+# The top line of the screen flips between these (up to 16 characters each)
+MESSAGE_1 = "dog   and rolly"
+MESSAGE_2 = "   gy and polly "
+
+# ---- End of settings ----
+
 WIDTH =128 
 HEIGHT= 32
 
@@ -19,12 +36,12 @@ def spray():
     global last_spray
     # time() counts seconds. ticks_ms() resets about every 12 days, so don't use it here.
     now = time()
-    if now - last_spray < 900:
-        # Skip spray if sprayed in last 15 minutes
+    if now - last_spray < MINUTES_BETWEEN_SPRAYS * 60:
+        # Skip spray if it's too soon since the last one
         return
     last_spray = now
     pump.value(1)
-    sleep(5)
+    sleep(SPRAY_SECONDS)
     pump.value(0)
 
 def draw_screen():
@@ -40,11 +57,11 @@ def draw_screen():
         A = random()
         #oled.text(f"{A}", 0, 0)
         if A >= 0.5:
-            oled.text("dog   and rolly", 0, 0)
+            oled.text(MESSAGE_1, 0, 0)
         else:
-            oled.text("   gy and polly ", 0, 0)
+            oled.text(MESSAGE_2, 0, 0)
     oled.text(f"{ticks_ms()}", 0, 24)
-    oled.text(f"v1.3", 86, 24)
+    oled.text(f"v1.4", 86, 24)
     oled.show()
 
 # Failed readings in a row. Goes back to 0 after a good reading.
@@ -67,5 +84,5 @@ while True:
         sleep(0.25)
 
     # Only spray after a good reading
-    if errors == 0 and sensor.humidity() < 63:
+    if errors == 0 and sensor.humidity() < HUMIDITY_SET_POINT:
         spray()
