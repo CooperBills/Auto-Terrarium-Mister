@@ -112,7 +112,7 @@ The holes on the proto board aren't connected to each other. Make each connectio
 
 ## Code
 
-The program is [`code/main.py`](../code/main.py), version 1.2. It's written in MicroPython.
+The program is [`code/main.py`](../code/main.py), version 1.3. It's written in MicroPython.
 
 We load it with [Thonny](https://thonny.org), a free Python editor. Menu names can vary a little between versions.
 
@@ -126,8 +126,8 @@ We load it with [Thonny](https://thonny.org), a free Python editor. Menu names c
 
 | To change | Edit |
 | --- | --- |
-| Humidity set point | `63` in `if hum < 63:` |
-| Spray length, in seconds | `5` in `sleep(5)` |
+| Humidity set point | `63` in `sensor.humidity() < 63` |
+| Spray length, in seconds | `5` in `sleep(5)`, in `spray()` |
 | Minimum time between sprays, in seconds | `900` in `spray()` |
 
 ## Testing
@@ -142,14 +142,20 @@ Put the pump underwater before you plug anything in, because it can spray within
 
 ### The screen says "sensor error"
 
-The Pico couldn't read the DHT22. An occasional error is normal, and it tries again every 2 seconds. If the message stays, check the DHT22's wiring. The mister doesn't spray while it can't read the sensor.
+The Pico couldn't read the DHT22. The mister doesn't spray while this is showing.
+
+It tries again about every 2 seconds, and the count shows how many readings in a row have failed. An occasional error that clears by itself is normal.
+
+- **The count keeps climbing:** the program is running, but the sensor isn't answering. Unplug the mister and plug it back in, which restarts the sensor. If the error comes back, check the DHT22's wiring.
+- **The count and the number in the bottom left are frozen:** the program has stopped. Unplug the mister and plug it back in.
 
 ## Version history
 
 The version number shows in the bottom right corner of the screen.
 
+- **1.3:** Added the error count, and the screen updates about 4 times a second again. Not yet tested on a real mister.
 - **1.2:** Fixed two problems in 1.1. Tested and working.
-- **1.1:** The version on the first mister. It can stop misting after about 12 days, because the counter it uses for timing resets. It also stops if a sensor reading fails. Unplugging it and plugging it back in fixes both until the next time, and loading 1.2 fixes them for good.
+- **1.1:** The version on the first mister. It can stop misting after about 12 days, because the counter it uses for timing resets. It also stops if a sensor reading fails. Unplugging it and plugging it back in fixes both until the next time, and loading 1.2 or later fixes them for good.
 
 ## Still to add
 

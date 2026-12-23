@@ -27,29 +27,45 @@ def spray():
     sleep(5)
     pump.value(0)
 
-while True:
-    # The DHT22 needs about 2 seconds between readings
-    sleep(2)
+def draw_screen():
     oled.fill(0)
+    if errors > 0:
+        oled.text("sensor error", 0, 8)
+        oled.text(f"count: {errors}", 0, 16)
+    else:
+        temp = sensor.temperature()*1.8+32
+        hum = sensor.humidity()
+        oled.text(f"temp: {temp}", 0, 8)
+        oled.text(f"hum: {hum}", 0, 16)
+        A = random()
+        #oled.text(f"{A}", 0, 0)
+        if A >= 0.5:
+            oled.text("dog   and rolly", 0, 0)
+        else:
+            oled.text("   gy and polly ", 0, 0)
+    oled.text(f"{ticks_ms()}", 0, 24)
+    oled.text(f"v1.3", 86, 24)
+    oled.show()
+
+# Failed readings in a row. Goes back to 0 after a good reading.
+errors = 0
+
+# Give the sensor time to start up
+sleep(2)
+
+while True:
     try:
         sensor.measure()
+        errors = 0
     except Exception:
-        # Bad reading: skip it and try again
-        oled.text("sensor error", 0, 8)
-        oled.show()
-        continue
-    temp = sensor.temperature()*1.8+32
-    hum = sensor.humidity()
-    oled.text(f"temp: {temp}", 0, 8)
-    oled.text(f"hum: {hum}", 0, 16)
-    oled.text(f"{ticks_ms()}", 0, 24)
-    oled.text(f"v1.2", 86, 24)
-    A = random()
-    #oled.text(f"{A}", 0, 0)
-    if A >= 0.5:
-        oled.text("dog   and rolly", 0, 0)
-    else:
-        oled.text("   gy and polly ", 0, 0)
-    oled.show()
-    if hum < 63:
+        errors += 1
+
+    # The DHT22 needs about 2 seconds between readings,
+    # so update the screen 8 times (4 per second) while we wait
+    for i in range(8):
+        draw_screen()
+        sleep(0.25)
+
+    # Only spray after a good reading
+    if errors == 0 and sensor.humidity() < 63:
         spray()
