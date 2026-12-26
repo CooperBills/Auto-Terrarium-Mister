@@ -1,6 +1,6 @@
 # Auto-Terrarium-Mister
 
-A DIY automated mister for a roly-poly (pill bug) terrarium, designed and built by a parent and son.
+A DIY automated mister for a roly-poly (pill bug) terrarium.
 
 A Raspberry Pi Pico reads a humidity sensor. When the humidity drops below a set point, it switches a relay that runs a small 5V pump, which sprays mist through a nozzle.
 
